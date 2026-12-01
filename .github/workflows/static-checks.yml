@@ -171,6 +171,9 @@ jobs:
       - name: Validate monster hit-stun event retrigger behavior
         run: python Tools/validate_monster_hit_stun_no_retrigger.py
 
+      - name: Validate lethal hits skip monster flinch
+        run: python Tools/validate_lethal_hit_skips_flinch.py
+
       - name: Validate standalone offline Q-learning
         run: python Tools/validate_offline_learning.py
 
