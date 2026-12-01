@@ -137,6 +137,9 @@ protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Movement", meta=(ClampMin="0.0", ClampMax="0.5"))
     float DodgeInvulnerabilityDuration = 0.22f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Movement", meta=(ClampMin="0.05"))
+    float DodgeCooldownDuration = 0.8f;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Respawn", meta=(ClampMin="0.0"))
     float RespawnDelay = 3.0f;
 
