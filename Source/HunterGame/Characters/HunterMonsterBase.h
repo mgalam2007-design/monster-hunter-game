@@ -124,6 +124,9 @@ protected:
     void BP_OnMonsterDamaged(float DamageAmount, float RemainingHealthPercent, AActor* DamageSource);
 
     UFUNCTION(BlueprintImplementableEvent, Category="Monster|Combat")
+    void BP_OnMonsterHitStun(float StunDuration);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Monster|Combat")
     void BP_OnMonsterDeath();
 
 private:
