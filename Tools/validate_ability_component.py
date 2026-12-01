@@ -32,3 +32,21 @@ for token in (
     "ShadowStepStrength * MovementMultiplier",
 ):
     assert token in SOURCE, f"Missing evolution-scaled ability behavior: {token}"
+
+
+# Dead Arin cannot spend energy or advance ability timers during respawn.
+dead_guard = """const AArinValeCharacter* Arin = Cast<AArinValeCharacter>(GetOwner());
+    if (Arin && Arin->GetHealthComponent() && Arin->GetHealthComponent()->IsDead())
+    {
+        return;
+    }"""
+activation_guard = """const AArinValeCharacter* Arin = Cast<AArinValeCharacter>(GetOwner());
+    if (!Arin || (Arin->GetHealthComponent() && Arin->GetHealthComponent()->IsDead()))
+    {
+        return false;
+    }"""
+assert dead_guard in SOURCE, "Ability cooldowns/energy must pause while Arin is dead"
+assert activation_guard in SOURCE, "Dead or missing Arin must not activate abilities"
+assert SOURCE.index(dead_guard) < SOURCE.index("for (auto It = CooldownRemaining"), "Death guard must run before cooldown updates"
+assert SOURCE.index(activation_guard) < SOURCE.index("if (!IsAbilityUnlocked"), "Death guard must run before ability activation checks"
+print("Validated that dead Arin cannot activate abilities and ability timers pause during respawn.")

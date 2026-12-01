@@ -192,6 +192,7 @@ jobs:
       - name: Validate ability energy and tuning safeguards
         run: python Tools/validate_ability_component.py
 
+
       - name: Validate native Shadow Echo combat and lifecycle
         run: python Tools/validate_shadow_echo.py
 

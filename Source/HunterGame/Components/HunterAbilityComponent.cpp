@@ -4,6 +4,7 @@
 #include "ArinProgressionComponent.h"
 #include "ArinValeCharacter.h"
 #include "Characters/HunterMonsterBase.h"
+#include "Components/HunterHealthComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/Controller.h"
 #include "Engine/World.h"
@@ -53,6 +54,14 @@ void UHunterAbilityComponent::TickComponent(float DeltaTime, ELevelTick TickType
         return;
     }
 
+    // Freeze cooldowns and energy regeneration while Arin is dead. This keeps
+    // the ability resource state stable during the death/respawn transition.
+    const AArinValeCharacter* Arin = Cast<AArinValeCharacter>(GetOwner());
+    if (Arin && Arin->GetHealthComponent() && Arin->GetHealthComponent()->IsDead())
+    {
+        return;
+    }
+
     for (auto It = CooldownRemaining.CreateIterator(); It; ++It)
     {
         It.Value() = FMath::Max(0.0f, It.Value() - DeltaTime);
@@ -71,6 +80,12 @@ void UHunterAbilityComponent::TickComponent(float DeltaTime, ELevelTick TickType
 
 bool UHunterAbilityComponent::TryActivateAbility(EHunterAbility Ability)
 {
+    const AArinValeCharacter* Arin = Cast<AArinValeCharacter>(GetOwner());
+    if (!Arin || (Arin->GetHealthComponent() && Arin->GetHealthComponent()->IsDead()))
+    {
+        return false;
+    }
+
     if (!IsAbilityUnlocked(Ability) || GetCooldownRemaining(Ability) > 0.0f)
     {
         return false;
