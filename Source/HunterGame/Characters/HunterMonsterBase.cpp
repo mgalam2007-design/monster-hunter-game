@@ -404,9 +404,9 @@ void AHunterMonsterBase::ReceiveHunterDamage(float DamageAmount, AActor* DamageS
         return;
     }
 
+    const bool bWasAlreadyHitStunned = HitStunTimer > 0.0f;
     HitStunTimer = FMath::Max(HitStunTimer, HitStunDuration);
-
-    if (HitStunDuration > 0.0f)
+    if (HitStunDuration > 0.0f && !bWasAlreadyHitStunned)
     {
         BP_OnMonsterHitStun(HitStunDuration);
     }
