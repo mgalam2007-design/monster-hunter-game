@@ -127,6 +127,9 @@ protected:
     void BP_OnMonsterHitStun(float StunDuration);
 
     UFUNCTION(BlueprintImplementableEvent, Category="Monster|Combat")
+    void BP_OnMonsterHitStunEnded();
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Monster|Combat")
     void BP_OnMonsterDeath();
 
 private:
