@@ -136,7 +136,7 @@ jobs:
         run: python Tools/validate_weapon_trace.py
 
       - name: Validate temporal weapon sweep coverage
-        run: python Tools/validate_weapon_trace.py
+        run: python Tools/validate_temporal_weapon_sweep.py
 
       - name: Validate health component finite-value safeguards
         run: python Tools/validate_health_component.py
