@@ -400,6 +400,11 @@ void AHunterMonsterBase::ReceiveHunterDamage(float DamageAmount, AActor* DamageS
 
     HitStunTimer = FMath::Max(HitStunTimer, HitStunDuration);
 
+    if (HitStunDuration > 0.0f)
+    {
+        BP_OnMonsterHitStun(HitStunDuration);
+    }
+
     const float SafeMaxHealth = FMath::IsFinite(MaxHealth) ? FMath::Max(1.0f, MaxHealth) : 120.0f;
     CurrentHealth = FMath::Clamp(
         (FMath::IsFinite(CurrentHealth) ? CurrentHealth : SafeMaxHealth) - DamageAmount,
