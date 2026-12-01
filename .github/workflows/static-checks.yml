@@ -192,6 +192,9 @@ jobs:
       - name: Validate ability energy and tuning safeguards
         run: python Tools/validate_ability_component.py
 
+      - name: Validate abilities pause during Arin death
+        run: python Tools/validate_ability_death_state.py
+
       - name: Validate native Shadow Echo combat and lifecycle
         run: python Tools/validate_shadow_echo.py
 
