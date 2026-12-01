@@ -109,7 +109,13 @@ void AHunterMonsterBase::Tick(float DeltaSeconds)
     }
 
     AttackTimer = FMath::Max(0.0f, AttackTimer - DeltaSeconds);
+    const bool bWasHitStunned = HitStunTimer > 0.0f;
     HitStunTimer = FMath::Max(0.0f, HitStunTimer - DeltaSeconds);
+
+    if (bWasHitStunned && HitStunTimer <= 0.0f)
+    {
+        BP_OnMonsterHitStunEnded();
+    }
     AttackWindupTimer = FMath::Max(0.0f, AttackWindupTimer - DeltaSeconds);
     ChaseRepathTimer = FMath::Max(0.0f, ChaseRepathTimer - DeltaSeconds);
 
