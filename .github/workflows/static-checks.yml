@@ -129,6 +129,9 @@ jobs:
       - name: Validate Arin blockout and Unreal input bindings
         run: python Tools/validate_playable_foundation.py
 
+      - name: Validate keyboard and gamepad control mappings
+        run: python Tools/validate_gamepad_controls.py
+
       - name: Validate swept melee weapon tracing
         run: python Tools/validate_weapon_trace.py
 
