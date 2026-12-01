@@ -396,7 +396,8 @@ void AHunterMonsterBase::ReceiveHunterDamage(float DamageAmount, AActor* DamageS
         bAttackPending = false;
         PendingAttackTarget.Reset();
         AttackWindupTimer = 0.0f;
-        AttackTimer = FMath::Min(AttackTimer, 0.25f);
+        // Guarantee a brief recovery window even when the attack cooldown was already zero.
+        AttackTimer = FMath::Max(AttackTimer, 0.35f);
         if (AttackWarningVisual)
         {
             AttackWarningVisual->SetHiddenInGame(true);
