@@ -162,6 +162,9 @@ jobs:
       - name: Validate monster hit-stun response
         run: python Tools/validate_monster_hit_stun.py
 
+      - name: Validate monster Blueprint hit reaction event
+        run: python Tools/validate_monster_hit_reaction_event.py
+
       - name: Validate standalone offline Q-learning
         run: python Tools/validate_offline_learning.py
 
