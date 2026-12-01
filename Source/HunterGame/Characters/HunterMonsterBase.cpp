@@ -404,18 +404,22 @@ void AHunterMonsterBase::ReceiveHunterDamage(float DamageAmount, AActor* DamageS
         return;
     }
 
-    const bool bWasAlreadyHitStunned = HitStunTimer > 0.0f;
-    HitStunTimer = FMath::Max(HitStunTimer, HitStunDuration);
-    if (HitStunDuration > 0.0f && !bWasAlreadyHitStunned)
-    {
-        BP_OnMonsterHitStun(HitStunDuration);
-    }
-
     const float SafeMaxHealth = FMath::IsFinite(MaxHealth) ? FMath::Max(1.0f, MaxHealth) : 120.0f;
     CurrentHealth = FMath::Clamp(
         (FMath::IsFinite(CurrentHealth) ? CurrentHealth : SafeMaxHealth) - DamageAmount,
         0.0f,
         SafeMaxHealth);
+
+    // A lethal hit should go straight to death, not start a flinch animation.
+    if (CurrentHealth > 0.0f)
+    {
+        const bool bWasAlreadyHitStunned = HitStunTimer > 0.0f;
+        HitStunTimer = FMath::Max(HitStunTimer, HitStunDuration);
+        if (HitStunDuration > 0.0f && !bWasAlreadyHitStunned)
+        {
+            BP_OnMonsterHitStun(HitStunDuration);
+        }
+    }
 
     // A successful player hit interrupts the monster's telegraphed strike.
     // This gives melee timing and dodge/counterplay a meaningful combat reward.
