@@ -91,6 +91,8 @@ void AHunterMonsterBase::BeginPlay()
         ? FMath::Clamp(AttackWindupDuration, 0.0f, 2.0f) : 0.45f;
     InterruptedAttackRecovery = FMath::IsFinite(InterruptedAttackRecovery)
         ? FMath::Clamp(InterruptedAttackRecovery, 0.05f, 2.0f) : 0.35f;
+    HitStunDuration = FMath::IsFinite(HitStunDuration)
+        ? FMath::Clamp(HitStunDuration, 0.0f, 1.0f) : 0.18f;
     ChaseSpeed = FMath::IsFinite(ChaseSpeed) ? FMath::Max(0.0f, ChaseSpeed) : 430.0f;
     ChaseRepathInterval = FMath::IsFinite(ChaseRepathInterval) ? FMath::Max(0.05f, ChaseRepathInterval) : 0.35f;
     GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
@@ -107,6 +109,7 @@ void AHunterMonsterBase::Tick(float DeltaSeconds)
     }
 
     AttackTimer = FMath::Max(0.0f, AttackTimer - DeltaSeconds);
+    HitStunTimer = FMath::Max(0.0f, HitStunTimer - DeltaSeconds);
     AttackWindupTimer = FMath::Max(0.0f, AttackWindupTimer - DeltaSeconds);
     ChaseRepathTimer = FMath::Max(0.0f, ChaseRepathTimer - DeltaSeconds);
 
@@ -156,6 +159,16 @@ void AHunterMonsterBase::UpdateCombat(float DeltaSeconds)
     }
 
     const float Distance = FVector::Dist(GetActorLocation(), Target->GetActorLocation());
+    if (HitStunTimer > 0.0f)
+    {
+        if (AAIController* AI = Cast<AAIController>(GetController()))
+        {
+            AI->StopMovement();
+        }
+        GetCharacterMovement()->StopMovementImmediately();
+        return;
+    }
+
     if (Distance > DetectionRadius * 1.35f)
     {
         bAttackPending = false;
@@ -384,6 +397,8 @@ void AHunterMonsterBase::ReceiveHunterDamage(float DamageAmount, AActor* DamageS
     {
         return;
     }
+
+    HitStunTimer = FMath::Max(HitStunTimer, HitStunDuration);
 
     const float SafeMaxHealth = FMath::IsFinite(MaxHealth) ? FMath::Max(1.0f, MaxHealth) : 120.0f;
     CurrentHealth = FMath::Clamp(

@@ -87,6 +87,9 @@ protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Monster|Combat", meta=(ClampMin="0.05", ClampMax="2.0"))
     float InterruptedAttackRecovery = 0.35f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Monster|Combat", meta=(ClampMin="0.0", ClampMax="1.0"))
+    float HitStunDuration = 0.18f;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Monster|Rewards", meta=(ClampMin="0"))
     int32 ExperienceReward = 25;
 
@@ -126,6 +129,7 @@ protected:
 private:
     TWeakObjectPtr<ACharacter> TargetCharacter;
     float AttackTimer = 0.0f;
+    float HitStunTimer = 0.0f;
     float AttackWindupTimer = 0.0f;
     float ChaseRepathTimer = 0.0f;
     TWeakObjectPtr<ACharacter> PendingAttackTarget;
