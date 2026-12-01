@@ -6,6 +6,6 @@ if "void BP_OnMonsterHitStun(float StunDuration);" not in header:
     raise SystemExit("Monster must expose a Blueprint hit-stun animation event")
 if "BP_OnMonsterHitStun(HitStunDuration);" not in source:
     raise SystemExit("Monster damage must trigger the Blueprint hit-stun event")
-if "if (HitStunDuration > 0.0f)" not in source:
-    raise SystemExit("Blueprint hit-stun event must not fire for disabled hit-stun")
+if "HitStunDuration > 0.0f && !bWasAlreadyHitStunned" not in source:
+    raise SystemExit("Blueprint hit-stun event must fire only when entering a new active hit-stun")
 print("Monster Blueprint hit reaction checks passed.")
