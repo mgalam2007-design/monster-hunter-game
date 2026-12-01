@@ -10,10 +10,11 @@ assert start >= 0 and end > start, "Could not locate Arin BeginPlay"
 body = SOURCE[start:end]
 for token in (
     "FMath::IsFinite(SprintSpeed)", "FMath::IsFinite(DodgeStrength)",
-    "FMath::IsFinite(DodgeUpwardStrength)", "FMath::IsFinite(DodgeInvulnerabilityDuration)", "FMath::IsFinite(RespawnDelay)",
+    "FMath::IsFinite(DodgeUpwardStrength)", "FMath::IsFinite(DodgeInvulnerabilityDuration)", "FMath::IsFinite(DodgeCooldownDuration)", "FMath::IsFinite(RespawnDelay)",
     "FMath::IsFinite(SwordAttackCooldown)", "FMath::IsFinite(DefaultWeaponTraceWindow)",
     "FMath::IsFinite(GetCharacterMovement()->MaxWalkSpeed)",
     "FMath::Clamp(DodgeInvulnerabilityDuration, 0.0f, 0.5f)",
+    "FMath::Max(0.05f, DodgeCooldownDuration)",
 ):
     assert token in body, f"Missing Arin tuning normalization: {token}"
 for token in (
@@ -31,6 +32,7 @@ dodge_start = SOURCE.find("void AArinValeCharacter::Dodge()")
 dodge_end = SOURCE.find("void AArinValeCharacter::ResetDodge()", dodge_start)
 assert dodge_start >= 0 and dodge_end > dodge_start, "Could not locate dodge implementation"
 dodge = SOURCE[dodge_start:dodge_end]
+assert "DodgeCooldownDuration, false" in dodge, "Dodge cooldown must use the designer-configured duration"
 assert "if (DodgeInvulnerabilityDuration > 0.0f)" in dodge, "Positive dodge window must schedule its expiry"
 assert "else" in dodge and "bIsDodging = false;" in dodge, "Zero-length dodge window must not leave invulnerability stuck on"
 
