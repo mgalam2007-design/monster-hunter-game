@@ -89,6 +89,8 @@ void AHunterMonsterBase::BeginPlay()
     AttackCooldown = FMath::IsFinite(AttackCooldown) ? FMath::Max(0.1f, AttackCooldown) : 1.6f;
     AttackWindupDuration = FMath::IsFinite(AttackWindupDuration)
         ? FMath::Clamp(AttackWindupDuration, 0.0f, 2.0f) : 0.45f;
+    InterruptedAttackRecovery = FMath::IsFinite(InterruptedAttackRecovery)
+        ? FMath::Clamp(InterruptedAttackRecovery, 0.05f, 2.0f) : 0.35f;
     ChaseSpeed = FMath::IsFinite(ChaseSpeed) ? FMath::Max(0.0f, ChaseSpeed) : 430.0f;
     ChaseRepathInterval = FMath::IsFinite(ChaseRepathInterval) ? FMath::Max(0.05f, ChaseRepathInterval) : 0.35f;
     GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
@@ -397,7 +399,7 @@ void AHunterMonsterBase::ReceiveHunterDamage(float DamageAmount, AActor* DamageS
         PendingAttackTarget.Reset();
         AttackWindupTimer = 0.0f;
         // Guarantee a brief recovery window even when the attack cooldown was already zero.
-        AttackTimer = FMath::Max(AttackTimer, 0.35f);
+        AttackTimer = FMath::Max(AttackTimer, InterruptedAttackRecovery);
         if (AttackWarningVisual)
         {
             AttackWarningVisual->SetHiddenInGame(true);
