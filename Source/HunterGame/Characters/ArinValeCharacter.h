@@ -62,6 +62,7 @@ protected:
     virtual void PawnClientRestart() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
+    void JumpArin();
     void MoveForward(float Value);
     void MoveRight(float Value);
     void Turn(float Value);
