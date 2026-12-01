@@ -143,6 +143,8 @@ void AArinValeCharacter::BeginPlay()
         ? FMath::Max(0.0f, DodgeUpwardStrength) : 90.0f;
     DodgeInvulnerabilityDuration = FMath::IsFinite(DodgeInvulnerabilityDuration)
         ? FMath::Clamp(DodgeInvulnerabilityDuration, 0.0f, 0.5f) : 0.22f;
+    DodgeCooldownDuration = FMath::IsFinite(DodgeCooldownDuration)
+        ? FMath::Max(0.05f, DodgeCooldownDuration) : 0.8f;
     RespawnDelay = FMath::IsFinite(RespawnDelay) ? FMath::Max(0.0f, RespawnDelay) : 3.0f;
     SwordAttackCooldown = FMath::IsFinite(SwordAttackCooldown)
         ? FMath::Max(0.05f, SwordAttackCooldown) : 0.55f;
@@ -342,7 +344,7 @@ void AArinValeCharacter::Dodge()
     {
         bIsDodging = false;
     }
-    GetWorldTimerManager().SetTimer(DodgeCooldownHandle, this, &AArinValeCharacter::ResetDodge, 0.8f, false);
+    GetWorldTimerManager().SetTimer(DodgeCooldownHandle, this, &AArinValeCharacter::ResetDodge, DodgeCooldownDuration, false);
 }
 
 void AArinValeCharacter::ResetDodge() { bCanDodge = true; }
