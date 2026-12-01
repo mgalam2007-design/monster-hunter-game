@@ -45,6 +45,12 @@ def main() -> None:
         "FMath::Lerp(CurrentBase, CurrentTip, 0.25f)",
         "FMath::Lerp(CurrentBase, CurrentTip, 0.50f)",
         "FMath::Lerp(CurrentBase, CurrentTip, 0.75f)",
+        "FMath::Lerp(PreviousBase, CurrentBase, 0.25f)",
+        "FMath::Lerp(PreviousTip, CurrentTip, 0.25f)",
+        "FMath::Lerp(PreviousBase, CurrentBase, 0.50f)",
+        "FMath::Lerp(PreviousTip, CurrentTip, 0.50f)",
+        "FMath::Lerp(PreviousBase, CurrentBase, 0.75f)",
+        "FMath::Lerp(PreviousTip, CurrentTip, 0.75f)",
         "SweepMultiByChannel(",
         "HitActors.Contains(HitActor)",
         "HitActors.Add(HitActor)",
@@ -58,7 +64,7 @@ def main() -> None:
     if "LineTraceMultiByChannel" in source:
         fail("Legacy line-only tracing remains; swept blade volumes should be used")
 
-    print("Validated swept melee volumes, socket guards, per-swing hit de-duplication and finite damage settings.")
+    print("Validated temporal swept melee volumes, socket guards, per-swing hit de-duplication and finite damage settings.")
 
 
 if __name__ == "__main__":
