@@ -159,6 +159,9 @@ jobs:
       - name: Validate configurable monster hit recovery
         run: python Tools/validate_configurable_monster_recovery.py
 
+      - name: Validate monster hit-stun response
+        run: python Tools/validate_monster_hit_stun.py
+
       - name: Validate standalone offline Q-learning
         run: python Tools/validate_offline_learning.py
 
