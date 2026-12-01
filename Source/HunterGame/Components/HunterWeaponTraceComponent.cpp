@@ -120,6 +120,15 @@ void UHunterWeaponTraceComponent::TraceWeaponSegment(const FVector& CurrentBase,
     const FVector CurrentQuarter = FMath::Lerp(CurrentBase, CurrentTip, 0.25f);
     const FVector CurrentMidpoint = FMath::Lerp(CurrentBase, CurrentTip, 0.50f);
     const FVector CurrentThreeQuarter = FMath::Lerp(CurrentBase, CurrentTip, 0.75f);
+    // A fast rotating blade follows an arc between frames. Sweep the full
+    // blade at intermediate times as well as tracing each point's trajectory,
+    // so low frame rates do not leave gaps through the middle of a swing.
+    const FVector QuarterTimeBase = FMath::Lerp(PreviousBase, CurrentBase, 0.25f);
+    const FVector QuarterTimeTip = FMath::Lerp(PreviousTip, CurrentTip, 0.25f);
+    const FVector MidTimeBase = FMath::Lerp(PreviousBase, CurrentBase, 0.50f);
+    const FVector MidTimeTip = FMath::Lerp(PreviousTip, CurrentTip, 0.50f);
+    const FVector ThreeQuarterTimeBase = FMath::Lerp(PreviousBase, CurrentBase, 0.75f);
+    const FVector ThreeQuarterTimeTip = FMath::Lerp(PreviousTip, CurrentTip, 0.75f);
     const FVector SweepSegments[][2] =
     {
         { PreviousBase, CurrentBase },
@@ -128,6 +137,9 @@ void UHunterWeaponTraceComponent::TraceWeaponSegment(const FVector& CurrentBase,
         { PreviousThreeQuarter, CurrentThreeQuarter },
         { PreviousTip, CurrentTip },
         { PreviousBase, PreviousTip },
+        { QuarterTimeBase, QuarterTimeTip },
+        { MidTimeBase, MidTimeTip },
+        { ThreeQuarterTimeBase, ThreeQuarterTimeTip },
         { CurrentBase, CurrentTip }
     };
 
