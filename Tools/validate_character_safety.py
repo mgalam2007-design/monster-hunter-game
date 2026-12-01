@@ -36,7 +36,18 @@ def main() -> None:
     if "HealthComponent->IsDead()" not in menu or "bRespawnPending" not in menu:
         fail("inventory menu must remain unavailable while dead or respawning")
 
-    print("Validated consume-before-effect behavior and dead/respawn inventory input guard.")
+    jump_binding = 'PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AArinValeCharacter::JumpArin);'
+    if jump_binding not in source:
+        fail("jump input must route through Arin's death-state guard")
+    jump_start = source.find("void AArinValeCharacter::JumpArin()")
+    jump_end = source.find("void AArinValeCharacter::MoveForward", jump_start)
+    if jump_start < 0 or jump_end < 0:
+        fail("could not locate guarded jump handler")
+    jump_handler = source[jump_start:jump_end]
+    if "HealthComponent->IsDead()" not in jump_handler or "bRespawnPending" not in jump_handler or "Jump();" not in jump_handler:
+        fail("jump handler must reject dead/respawning Arin before jumping")
+
+    print("Validated consume-before-effect behavior, inventory guard and dead/respawn jump protection.")
 
 
 if __name__ == "__main__":
