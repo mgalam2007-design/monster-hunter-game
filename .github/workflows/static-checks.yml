@@ -156,6 +156,9 @@ jobs:
       - name: Validate monster interrupted-attack recovery
         run: python Tools/validate_monster_hit_recovery.py
 
+      - name: Validate configurable monster hit recovery
+        run: python Tools/validate_configurable_monster_recovery.py
+
       - name: Validate standalone offline Q-learning
         run: python Tools/validate_offline_learning.py
 

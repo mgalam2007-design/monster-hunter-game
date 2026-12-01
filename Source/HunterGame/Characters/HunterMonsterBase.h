@@ -84,6 +84,9 @@ protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Monster|Combat", meta=(ClampMin="0.0", ClampMax="2.0"))
     float AttackWindupDuration = 0.45f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Monster|Combat", meta=(ClampMin="0.05", ClampMax="2.0"))
+    float InterruptedAttackRecovery = 0.35f;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Monster|Rewards", meta=(ClampMin="0"))
     int32 ExperienceReward = 25;
 
