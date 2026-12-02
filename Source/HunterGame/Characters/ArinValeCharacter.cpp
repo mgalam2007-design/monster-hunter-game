@@ -264,7 +264,7 @@ void AArinValeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAxis("MoveRight", this, &AArinValeCharacter::MoveRight);
     PlayerInputComponent->BindAxis("Turn", this, &AArinValeCharacter::Turn);
     PlayerInputComponent->BindAxis("LookUp", this, &AArinValeCharacter::LookUp);
-    PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
+    PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &AArinValeCharacter::JumpArin);
     PlayerInputComponent->BindAction("Jump", IE_Released, this, &ACharacter::StopJumping);
     PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AArinValeCharacter::StartSprint);
     PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AArinValeCharacter::StopSprint);
@@ -275,6 +275,16 @@ void AArinValeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("AbilityShadowEcho", IE_Pressed, this, &AArinValeCharacter::UseShadowEcho);
     PlayerInputComponent->BindAction("UseConsumable", IE_Pressed, this, &AArinValeCharacter::UseConsumable);
     PlayerInputComponent->BindAction("InventoryMenu", IE_Pressed, this, &AArinValeCharacter::ToggleInventoryMenu);
+}
+
+void AArinValeCharacter::JumpArin()
+{
+    if ((HealthComponent && HealthComponent->IsDead()) || bRespawnPending)
+    {
+        return;
+    }
+
+    Jump();
 }
 
 void AArinValeCharacter::MoveForward(float Value)
