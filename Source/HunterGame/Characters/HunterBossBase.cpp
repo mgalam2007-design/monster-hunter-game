@@ -52,6 +52,14 @@ void AHunterBossBase::BeginPlay()
         Threshold = FMath::IsFinite(Threshold) ? FMath::Clamp(Threshold, 0.0f, 1.0f) : 0.0f;
     }
     PhaseHealthThresholds.Sort([](const float A, const float B) { return A > B; });
+    // Duplicate thresholds would otherwise advance multiple boss phases at one health value.
+    for (int32 Index = PhaseHealthThresholds.Num() - 1; Index > 0; --Index)
+    {
+        if (FMath::IsNearlyEqual(PhaseHealthThresholds[Index], PhaseHealthThresholds[Index - 1]))
+        {
+            PhaseHealthThresholds.RemoveAt(Index);
+        }
+    }
     AttackCooldownReductionPerPhase = FMath::IsFinite(AttackCooldownReductionPerPhase)
         ? FMath::Clamp(AttackCooldownReductionPerPhase, 0.0f, 0.8f) : 0.12f;
     ChaseSpeedIncreasePerPhase = FMath::IsFinite(ChaseSpeedIncreasePerPhase)
