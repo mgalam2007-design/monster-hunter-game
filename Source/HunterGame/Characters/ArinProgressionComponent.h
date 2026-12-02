@@ -84,6 +84,10 @@ public:
     FArinExperienceChanged OnExperienceChanged;
 
 protected:
+    virtual void BeginPlay() override;
+
+    void NormalizeStageProfiles();
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Progression")
     TArray<FArinStageProfile> StageProfiles;
 
