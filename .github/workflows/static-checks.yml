@@ -211,6 +211,9 @@ jobs:
       - name: Validate Arin progression restore safety
         run: python Tools/validate_arin_progression_restore.py
 
+      - name: Validate Arin progression profile normalization
+        run: python Tools/validate_arin_progression_profiles.py
+
       - name: Validate checkpoint and chapter-exit trigger safety
         run: python Tools/validate_world_trigger_safety.py
 
