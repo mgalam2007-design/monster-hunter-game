@@ -22,6 +22,8 @@ assert "SetCollisionEnabled(ECollisionEnabled::NoCollision)" in SOURCE
 assert "SetCanEverAffectNavigation(false)" in SOURCE
 assert "FMath::IsFinite(AttackDamageMultiplierPerPhase)" in SOURCE
 assert "PhaseHealthThresholds.Sort" in SOURCE
+assert "FMath::IsNearlyEqual(PhaseHealthThresholds[Index], PhaseHealthThresholds[Index - 1])" in SOURCE
+assert "PhaseHealthThresholds.RemoveAt(Index)" in SOURCE
 assert "BaseAttackDamage = AttackDamage" in SOURCE
 assert "BaseAttackCooldown = AttackCooldown" in SOURCE
 assert "BaseChaseSpeed = ChaseSpeed" in SOURCE
