@@ -47,6 +47,14 @@ def main() -> None:
     if "HealthComponent->IsDead()" not in jump_handler or "bRespawnPending" not in jump_handler or "Jump();" not in jump_handler:
         fail("jump handler must reject dead/respawning Arin before jumping")
 
+    death_start = source.find("void AArinValeCharacter::HandleArinDeath()")
+    death_end = source.find("void AArinValeCharacter::RespawnAtLastCheckpoint()", death_start)
+    if death_start < 0 or death_end < 0:
+        fail("could not locate death handler")
+    death_handler = source[death_start:death_end]
+    if "bRespawnPending = true;" not in death_handler or "StopSprint();" not in death_handler:
+        fail("death handler must immediately restore default walk speed")
+
     print("Validated consume-before-effect behavior, inventory guard and dead/respawn jump protection.")
 
 
