@@ -538,6 +538,7 @@ void AArinValeCharacter::HandleArinDeath()
     }
 
     bRespawnPending = true;
+    StopSprint();
     GetWorldTimerManager().ClearTimer(AttackCooldownHandle);
     GetWorldTimerManager().ClearTimer(DodgeCooldownHandle);
     GetWorldTimerManager().ClearTimer(DodgeInvulnerabilityHandle);
