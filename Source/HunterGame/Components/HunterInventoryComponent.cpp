@@ -38,6 +38,34 @@ bool UHunterInventoryComponent::AddItem(FHunterInventoryItem Item)
         return false;
     }
 
+    // Bound stack allocation before copying or mutating the live inventory.
+    // This prevents malformed quantities from creating an unbounded number of stacks.
+    const int32 SafeSlotLimit = FMath::Clamp(MaxInventorySlots, 1, 500);
+    if (Items.Num() > SafeSlotLimit)
+    {
+        return false;
+    }
+
+    int64 AvailableStackSpace = 0;
+    for (const FHunterInventoryItem& Existing : Items)
+    {
+        if (Existing.ItemId == Item.ItemId)
+        {
+            if (!HasMatchingStackMetadata(Existing, Item))
+            {
+                return false;
+            }
+            AvailableStackSpace += FMath::Max(0, Existing.MaxStack - Existing.Quantity);
+        }
+    }
+
+    const int64 RemainingAfterExistingStacks = FMath::Max<int64>(0, static_cast<int64>(Item.Quantity) - AvailableStackSpace);
+    const int64 RequiredNewStacks = (RemainingAfterExistingStacks + Item.MaxStack - 1) / Item.MaxStack;
+    if (static_cast<int64>(Items.Num()) + RequiredNewStacks > SafeSlotLimit)
+    {
+        return false;
+    }
+
     // Build the complete result separately so validation and allocation do
     // not expose a partially modified live inventory.
     TArray<FHunterInventoryItem> UpdatedItems = Items;
@@ -169,6 +197,27 @@ void UHunterInventoryComponent::RestoreItems(const TArray<FHunterInventoryItem>&
         }
 
         if (!bMetadataMatches || ExistingTotal + static_cast<int64>(Item.Quantity) > MAX_int32)
+        {
+            continue;
+        }
+
+        const int32 SafeSlotLimit = FMath::Clamp(MaxInventorySlots, 1, 500);
+        if (RestoredItems.Num() > SafeSlotLimit)
+        {
+            break;
+        }
+
+        int64 AvailableStackSpace = 0;
+        for (const FHunterInventoryItem& Existing : RestoredItems)
+        {
+            if (Existing.ItemId == Item.ItemId)
+            {
+                AvailableStackSpace += FMath::Max(0, Existing.MaxStack - Existing.Quantity);
+            }
+        }
+        const int64 RemainingAfterExistingStacks = FMath::Max<int64>(0, static_cast<int64>(Item.Quantity) - AvailableStackSpace);
+        const int64 RequiredNewStacks = (RemainingAfterExistingStacks + Item.MaxStack - 1) / Item.MaxStack;
+        if (static_cast<int64>(RestoredItems.Num()) + RequiredNewStacks > SafeSlotLimit)
         {
             continue;
         }
