@@ -24,6 +24,33 @@ UArinProgressionComponent::UArinProgressionComponent()
     }
 }
 
+void UArinProgressionComponent::BeginPlay()
+{
+    Super::BeginPlay();
+    NormalizeStageProfiles();
+    RecalculateStage();
+}
+
+void UArinProgressionComponent::NormalizeStageProfiles()
+{
+    // Evolution enum values map directly to profile indices. Keep the table
+    // bounded and thresholds monotonic so designer edits cannot regress stages.
+    StageProfiles.SetNum(FMath::Min(StageProfiles.Num(), 5));
+    int32 PreviousThreshold = 0;
+    for (FArinStageProfile& Profile : StageProfiles)
+    {
+        Profile.RequiredExperience = FMath::Max(PreviousThreshold, Profile.RequiredExperience);
+        PreviousThreshold = Profile.RequiredExperience;
+
+        Profile.HealthMultiplier = FMath::IsFinite(Profile.HealthMultiplier)
+            ? FMath::Clamp(Profile.HealthMultiplier, 0.1f, 10.0f) : 1.0f;
+        Profile.DamageMultiplier = FMath::IsFinite(Profile.DamageMultiplier)
+            ? FMath::Clamp(Profile.DamageMultiplier, 0.1f, 10.0f) : 1.0f;
+        Profile.MovementMultiplier = FMath::IsFinite(Profile.MovementMultiplier)
+            ? FMath::Clamp(Profile.MovementMultiplier, 0.1f, 3.0f) : 1.0f;
+    }
+}
+
 void UArinProgressionComponent::AddExperience(int32 Amount)
 {
     if (Amount <= 0) return;
