@@ -83,6 +83,7 @@ bool UHunterEquipmentComponent::EquipItem(const FHunterEquipmentItem& NewItem)
     Equipped.ItemId = SourceInventoryItem.ItemId;
     Equipped.DisplayName = SourceInventoryItem.DisplayName;
     Equipped.Slot = NewItem.Slot;
+    Equipped.MaxStack = FMath::Max(1, SourceInventoryItem.MaxStack);
     Equipped.DamageBonus = FMath::Max(0.0f, SourceInventoryItem.DamageBonus);
     Equipped.DamageReduction = FMath::Clamp(SourceInventoryItem.DamageReduction, 0.0f, 0.8f);
     Equipped.RequiredEvolutionStage = RequiredStage;
@@ -142,7 +143,7 @@ bool UHunterEquipmentComponent::ReturnEquippedItem(FHunterEquipmentItem& Item)
     InventoryItem.DisplayName = Item.DisplayName;
     InventoryItem.ItemType = Item.Slot == EHunterEquipmentSlot::Weapon ? EHunterItemType::Weapon : EHunterItemType::Armor;
     InventoryItem.Quantity = 1;
-    InventoryItem.MaxStack = 1;
+    InventoryItem.MaxStack = FMath::Max(1, Item.MaxStack);
     InventoryItem.DamageBonus = Item.DamageBonus;
     InventoryItem.DamageReduction = Item.DamageReduction;
     InventoryItem.RequiredEvolutionStage = Item.RequiredEvolutionStage;

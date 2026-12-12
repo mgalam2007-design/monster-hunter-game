@@ -26,6 +26,9 @@ struct FHunterEquipmentItem
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Equipment")
     EHunterEquipmentSlot Slot = EHunterEquipmentSlot::Weapon;
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Equipment", meta=(ClampMin="1"))
+    int32 MaxStack = 1;
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Equipment")
     float DamageBonus = 0.0f;
 
