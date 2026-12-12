@@ -83,6 +83,9 @@ public:
     FHunterInventoryChanged OnInventoryChanged;
 
 private:
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Inventory", meta=(ClampMin="1", ClampMax="500"))
+    int32 MaxInventorySlots = 60;
+
     UPROPERTY(VisibleAnywhere, Category="Inventory")
     TArray<FHunterInventoryItem> Items;
 };

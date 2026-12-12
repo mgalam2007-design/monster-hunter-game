@@ -220,6 +220,9 @@ jobs:
       - name: Validate pickup duplicate-claim safeguards
         run: python Tools/validate_pickup_claim.py
 
+      - name: Validate bounded inventory capacity
+        run: python Tools/validate_inventory_capacity.py
+
       - name: Validate Chapter 1 objective-to-completion flow
         run: python Tools/validate_chapter_one_flow.py
 
