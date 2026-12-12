@@ -30,3 +30,8 @@ for function, field in (
     assert ": 0.0f;" in body, f"Missing safe fallback for {field}"
 
 print("Validated equipment inventory metadata and finite combat-stat fallbacks.")
+
+# Returning equipped items must preserve the source inventory stack metadata.
+assert "Equipped.MaxStack = FMath::Max(1, SourceInventoryItem.MaxStack);" in SOURCE
+assert "InventoryItem.MaxStack = FMath::Max(1, Item.MaxStack);" in SOURCE
+print("Validated equipment round-trip preserves inventory stack limits.")
